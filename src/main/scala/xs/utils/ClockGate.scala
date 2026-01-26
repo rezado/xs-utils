@@ -30,11 +30,7 @@ class ClockGate extends BlackBox with HasBlackBoxInline {
       |`elsif BYPASS_CLOCKGATE
       |  assign Q = CK;
       |`else
-      |  reg EN;
-      |  always_latch begin
-      |    if(!CK) EN = TE | E;
-      |  end
-      |  assign Q = CK & EN;
+      |  assign Q = CK;
       |`endif
       |endmodule""".stripMargin)
 }
